@@ -106,8 +106,31 @@ source $ZSH/oh-my-zsh.sh
 # For entering the Yubikey PIN
 export GPG_TTY=$(tty)
 # Local Bins
-export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/gem/ruby/3.3.0/bin"
 
 alias ls="lsd"
 alias ll="ls -l"
+
 alias top="btop"
+
+alias ip="ip -c"
+
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+		builtin cd -- "$cwd"
+	fi
+	rm -f -- "$tmp"
+}
+# eval "$(zellij setup --generate-auto-start zsh)"
+
+eval `ssh-agent -s` &>/dev/null
+
+source ~/.config/zsh/env
+source ~/.config/zsh/hass_power.zsh
+export PATH=/opt/swift/usr/bin:$PATH
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
