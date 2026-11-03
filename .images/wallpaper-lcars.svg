@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ==========================================================================
+     LCARS main-viewer wallpaper  ·  2560x1440
+     Palette & shapes after https://github.com/joernweissenborn/lcars
+     Regenerate PNG:  bins/make-wallpaper.sh
+     ========================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <!-- font: Antonio if available (see install.sh), else generic sans -->
+  <style>
+    text {
+      font-family: 'Antonio', 'DejaVu Sans', 'Arial', sans-serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+      dominant-baseline: middle;
+    }
+    .lb { font-size: 32px; fill: #000000; }          /* label, black   */
+    .ll { font-size: 32px; fill: #CCDDFF; }          /* label, light   */
+    .lm { font-size: 26px; fill: #000000; }          /* rail label     */
+    .lq { font-size: 26px; fill: #CCDDFF; }          /* rail, dark bg  */
+    .lo { font-size: 36px; fill: #9999CC; letter-spacing: 4px; } /* readout */
+    .dim { font-size: 36px; fill: #BBAA55; opacity: 0.35; letter-spacing: 4px; }
+  </style>
+
+  <rect width="2560" height="1440" fill="#000000"/>
+
+  <!-- ================= top-left elbow (golden-tanoi) ================= -->
+  <path d="M24 224 A200 200 0 0 1 224 24 L224 128 A96 96 0 0 0 128 224 Z" fill="#FFCC66"/>
+
+  <!-- ================= top bar (band y 24..128, center 76) ================= -->
+  <rect x="236"  y="24" width="884" height="104" fill="#FFCC66"/>
+  <text x="264"  y="78"  class="lb" font-size="52">U.S.S. DEBIAN — NCC-1701-D</text>
+  <rect x="1128" y="24" width="248" height="104" fill="#99CCFF"/>
+  <text x="1146" y="78"  class="lb">ST 12906.8</text>
+  <rect x="1388" y="24" width="140" height="104" fill="#FF9933"/>
+  <text x="1408" y="78"  class="lb">01 47</text>
+  <rect x="1540" y="24" width="200" height="104" fill="#9977AA"/>
+  <text x="1562" y="78"  class="ll">WARP 9.6</text>
+  <rect x="1752" y="24" width="176" height="104" fill="#774466"/>
+  <text x="1774" y="78"  class="ll">SYS 04</text>
+  <rect x="1940" y="24" width="384" height="104" rx="52" fill="#664466"/>
+  <text x="2054" y="78"  class="ll" font-size="36">DIAG</text>
+
+  <!-- ================= top-right elbow (eggplant) ================= -->
+  <path d="M2536 224 A200 200 0 0 0 2336 24 L2336 128 A96 96 0 0 1 2432 224 Z" fill="#664466"/>
+
+  <!-- ================= left rail (band x 24..128, center 76) ================= -->
+  <rect x="24" y="236" width="104" height="116" fill="#9999CC"/>
+  <text x="76" y="294" class="lb" text-anchor="middle">OPS</text>
+  <rect x="24" y="364" width="104" height="128" fill="#664466"/>
+  <text x="76" y="428" class="ll" text-anchor="middle">NAV</text>
+  <rect x="24" y="504" width="104" height="144" fill="#99CCFF"/>
+  <text x="76" y="576" class="lb" text-anchor="middle">SCI</text>
+  <rect x="24" y="660" width="104" height="104" fill="#FF9933"/>
+  <text x="76" y="712" class="lb" text-anchor="middle">ENG</text>
+  <rect x="24" y="776" width="104" height="152" fill="#3366CC"/>
+  <text x="76" y="852" class="ll" text-anchor="middle">MED</text>
+  <rect x="24" y="940" width="104" height="136" fill="#CC99CC"/>
+  <text x="76" y="1008" class="lb" text-anchor="middle">COM</text>
+  <rect x="24" y="1088" width="104" height="128" fill="#BBAA55"/>
+  <text x="76" y="1152" class="lb" text-anchor="middle">SEC</text>
+
+  <!-- ================= bottom-left elbow (blue-bell) ================= -->
+  <path d="M24 1216 A200 200 0 0 0 224 1416 L224 1312 A96 96 0 0 1 128 1216 Z" fill="#9999CC"/>
+
+  <!-- ================= right rail (band x 2432..2536, center 2484) ================= -->
+  <rect x="2432" y="236" width="104" height="184" fill="#FFCC66"/>
+  <text x="2484" y="328" class="lm" text-anchor="middle">LCARS</text>
+  <rect x="2432" y="432" width="104" height="168" fill="#774466"/>
+  <rect x="2432" y="612" width="104" height="188" fill="#99CCFF"/>
+  <text x="2484" y="706" class="lm" text-anchor="middle">DATA</text>
+  <rect x="2432" y="812" width="104" height="168" fill="#3366CC"/>
+  <text x="2484" y="896" class="lq" text-anchor="middle">MED</text>
+  <rect x="2432" y="992" width="104" height="212" fill="#664466"/>
+  <text x="2484" y="1098" class="lq" text-anchor="middle">PWR</text>
+
+  <!-- ================= bottom-right elbow (golden-tanoi) ================= -->
+  <path d="M2536 1216 A200 200 0 0 1 2336 1416 L2336 1312 A96 96 0 0 0 2432 1216 Z" fill="#FFCC66"/>
+
+  <!-- ================= bottom bar (band y 1312..1416, center 1364) ================= -->
+  <rect x="236"  y="1312" width="464" height="104" fill="#99CCFF"/>
+  <text x="258"  y="1366" class="lb">01 02 03</text>
+  <rect x="712"  y="1312" width="528" height="104" fill="#FF9933"/>
+  <text x="736"  y="1366" class="lb">ASTROGATION</text>
+  <rect x="1252" y="1312" width="448" height="104" fill="#9977AA"/>
+  <text x="1276" y="1366" class="ll">INTERFACE</text>
+  <rect x="1712" y="1312" width="328" height="104" fill="#774466"/>
+  <text x="1736" y="1366" class="ll">AUTONAV</text>
+  <rect x="2052" y="1312" width="272" height="104" rx="52" fill="#FFCC66"/>
+  <text x="2118" y="1366" class="lb">SHUTTLE 01</text>
+
+  <!-- ================= inner readouts, left column ================= -->
+  <rect x="150" y="170" width="300" height="50" rx="20" fill="#664466"/>
+  <rect x="150" y="232" width="260" height="50" rx="20" fill="#3366CC"/>
+  <rect x="150" y="294" width="330" height="50" rx="20" fill="#9977AA"/>
+
+  <text x="150" y="480" class="lo">SYS STATUS ▮▮▮▮▮▯▯▯</text>
+  <text x="150" y="540" class="lo">NAV COMPARATIVE SURVEY</text>
+  <text x="150" y="600" class="lo">BIOFILTER 47.3 MK II</text>
+  <text x="150" y="660" class="lo">IMPULSE ENG 0.05</text>
+  <text x="150" y="720" class="lo">SHIELDS ▮▮▮▮▮▮▮▮</text>
+
+  <!-- ================= inner data boxes, right column ================= -->
+  <rect x="1880" y="150" width="520" height="76" rx="38" fill="#99CCFF"/>
+  <text x="1912" y="190" class="lb">MAIN VIEWER</text>
+  <rect x="1880" y="248" width="420" height="64" rx="32" fill="#FFCC66"/>
+  <text x="1912" y="282" class="lb">ASTRO SENSES</text>
+  <rect x="1880" y="334" width="330" height="64" rx="32" fill="#664466"/>
+  <text x="1912" y="368" class="ll">MAG 24.7</text>
+  <rect x="1880" y="420" width="380" height="64" rx="32" fill="#CC6699"/>
+  <text x="1912" y="454" class="lb">COCHANE 4</text>
+
+  <!-- ================= faint footer note ================= -->
+  <text x="700" y="1272" class="dim">STARDATE 12906.8 — 0745 HOURS — ALL SYSTEMS NOMINAL</text>
+</svg>

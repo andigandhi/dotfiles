@@ -2,6 +2,26 @@
 
 # Waybar custom module script for WireGuard VPN status
 # Shows VPN connection state with interface name and endpoint
+#
+# Usage:
+#   vpn-wireguard.sh          -> print JSON status for waybar
+#   vpn-wireguard.sh toggle   -> bring the WireGuard connection up/down
+
+VPN_CONNECTION="${VPN_CONNECTION:-wg-fritzbox}"
+
+if [ "${1:-}" = "toggle" ]; then
+    if nmcli -t connection show --active 2>/dev/null |
+       cut -d: -f1 | grep -qx "$VPN_CONNECTION"; then
+        nmcli connection down "$VPN_CONNECTION"
+    else
+        nmcli connection up "$VPN_CONNECTION"
+    fi
+    rc=$?
+    # nmcli blocks until the state actually changed; now ping waybar to
+    # re-run this module immediately (module config: "signals": [1]).
+    pkill -RTMIN+1 waybar 2>/dev/null || true
+    exit $rc
+fi
 
 # Escape a string for use in a JSON string value
 json_escape() {

@@ -1,0 +1,39 @@
+# zathura :: LCARS color scheme
+# palette from https://github.com/joernweissenborn/lcars
+
+set default-fg			    "#99CCFF"
+set default-bg			    "#000000"
+
+set completion-bg		    "#223344"
+set completion-fg		    "#99CCFF"
+set completion-highlight-bg	"#FF9933"
+set completion-highlight-fg	"#000000"
+set completion-group-bg		"#223344"
+set completion-group-fg		"#FFCC66"
+
+set statusbar-fg		    "#CCDDFF"
+set statusbar-bg		    "#223344"
+
+set notification-bg		    "#664466"
+set notification-fg		    "#CCDDFF"
+set notification-error-bg	"#EE1100"
+set notification-error-fg	"#FFFF99"
+set notification-warning-bg	"#FF9933"
+set notification-warning-fg	"#000000"
+
+set inputbar-fg			    "#000000"
+set inputbar-bg 		    "#FFCC66"
+
+set recolor-lightcolor		"#000000"
+set recolor-darkcolor		"#E6E6E6"
+
+set index-fg			    "#99CCFF"
+set index-bg			    "#000000"
+set index-active-fg		    "#000000"
+set index-active-bg		    "#FFCC66"
+
+set render-loading-bg		"#000000"
+set render-loading-fg		"#FF9933"
+
+set highlight-color		    "#FFCC66"
+set highlight-active-color	"#FF9933"

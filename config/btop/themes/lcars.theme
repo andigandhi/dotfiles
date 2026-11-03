@@ -1,0 +1,97 @@
+# LCARS for btop
+# Palette from https://github.com/joernweissenborn/lcars
+
+# All graphs and meters can be gradients
+# For single color graphs leave "mid" and "end" variable empty.
+# Use "start" and "end" variables for two color gradient
+# Use "start", "mid" and "end" for three color gradient
+
+# Main background, empty for terminal default (LCARS prefers pure black)
+theme[main_bg]=""
+
+# Main text color — anakiwa
+theme[main_fg]="#99CCFF"
+
+# Title color for boxes — periwinkle
+theme[title]="#CCDDFF"
+
+# Highlight color for keyboard shortcuts — neon-carrot
+theme[hi_fg]="#FF9933"
+
+# Background color of selected item in processes box — eggplant
+theme[selected_bg]="#664466"
+
+# Foreground color of selected item in processes box — golden-tanoi
+theme[selected_fg]="#FFCC66"
+
+# Color of inactive/disabled text — lcars gray
+theme[inactive_fg]="#223344"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#BBAA55"
+
+# Background color of the percentage meters — cosmic
+theme[meter_bg]="#774466"
+
+# Misc colors for processes box
+theme[proc_misc]="#99CCFF"
+
+# Cpu box outline color
+theme[cpu_box]="#223344"
+
+# Memory/disks box outline color
+theme[mem_box]="#223344"
+
+# Net up/down box outline color
+theme[net_box]="#223344"
+
+# Processes box outline color
+theme[proc_box]="#223344"
+
+# Box divider line and small boxes line color
+theme[div_line]="#223344"
+
+# Temperature graph colors (anakiwa -> golden-tanoi -> red-alert)
+theme[temp_start]="#99CCFF"
+theme[temp_mid]="#FFCC66"
+theme[temp_end]="#EE1100"
+
+# CPU graph colors (danub -> neon-carrot -> rust)
+theme[cpu_start]="#6688CC"
+theme[cpu_mid]="#FF9933"
+theme[cpu_end]="#BB4411"
+
+# Mem/Disk free meter (anakiwa -> blue-bell)
+theme[free_start]="#99CCFF"
+theme[free_mid]="#9999CC"
+theme[free_end]="#9999CC"
+
+# Mem/Disk cached meter (danub -> melrose)
+theme[cached_start]="#6688CC"
+theme[cached_mid]="#9999FF"
+theme[cached_end]="#9999FF"
+
+# Mem/Disk available meter (golden-tanoi -> orange-peel)
+theme[available_start]="#FFCC66"
+theme[available_mid]="#FF9966"
+theme[available_end]="#FF9966"
+
+# Mem/Disk used meter (neon-carrot -> red-alert)
+theme[used_start]="#FF9933"
+theme[used_mid]="#EE1100"
+theme[used_end]="#EE1100"
+
+# Download graph colors (hopbush -> lilac -> melrose)
+theme[download_start]="#CC6699"
+theme[download_mid]="#CC99CC"
+theme[download_end]="#9999FF"
+
+# Upload graph colors (husk -> atomic-tangerine)
+theme[upload_start]="#BBAA55"
+theme[upload_mid]="#FF9900"
+theme[upload_end]="#FF9900"
+
+# Process box color gradient
+theme[process_start]="#9999CC"
+theme[process_mid]="#FF9933"
+theme[process_end]="#EE1100"

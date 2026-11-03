@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Play authentic LCARS sounds (from https://github.com/joernweissenborn/lcars).
+#
+#   lcars-beep            -> tactinput acknowledge (button press)
+#   lcars-beep deny       -> negative acknowledge
+#   lcars-beep ready      -> chime
+#   lcars-beep alert      -> alert
+#   lcars-beep red        -> red alert
+set -u
+
+dir="${LCARS_SOUNDS:-$HOME/.config/sounds}"
+
+case "${1:-beep}" in
+    beep|ack|ok)        f=tactinput_acknowledge.ogg ;;
+    deny|neg|err|fail)  f=tactinput_neg_acknowledge.ogg ;;
+    ready)              f=ready.ogg ;;
+    alert)              f=alert.ogg ;;
+    red)                f=red_alert.ogg ;;
+    *) echo "unknown sound: $1" >&2; exit 1 ;;
+esac
+
+file="$dir/$f"
+[ -f "$file" ] || { echo "missing $file (run install.sh)" >&2; exit 1; }
+
+for p in "mpv --no-video --really-quiet" "ffplay -nodisp -autoexit -loglevel quiet" "cvlc --play-and-exit --quiet"; do
+    # shellcheck disable=SC2086
+    if command -v ${p%% *} >/dev/null 2>&1 && ${p} "$file" >/dev/null 2>&1; then exit 0; fi
+done
+
+echo "no audio player found (mpv, ffplay or vlc)" >&2
+exit 1

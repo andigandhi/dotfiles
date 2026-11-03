@@ -1,24 +1,31 @@
+# mako :: LCARS notifications
+# Palette from https://github.com/joernweissenborn/lcars
+
 layer=top
 markup=1
 anchor=top-right
-background-color=#1E1E28
-text-color=#DADAE8
+background-color=#000000ee
+text-color=#ccddff
 width=450
 height=200
 max-icon-size=96
 icon-location=right
 margin=20,20,0
 padding=15,15,15
-border-size=2
-border-color=#a4b9ef
-border-radius=15
-progress-color=over #332E41
+border-size=3
+border-color=#ff9933
+border-radius=16
+progress-color=#ffcc66
 default-timeout=10000
 group-by=summary
-format=<span font="FormaDJRMono Nerd Font Mono weight=325 Italic" size="12288">%s</span>\n<span font="OperatorMonoSSm Nerd Font weight=325" size="12288">%b</span>
+format=<span font="Antonio weight=bold" size="13312" foreground="#ff9933">%s</span>\n<span font="Antonio" size="12288" foreground="#ccddff">%b</span>\n<span font="Antonio" size="10240" foreground="#9977aa">%a</span>
+
+[urgency=high]
+border-color=#ee1100
+format=<span font="Antonio weight=bold" size="13312" foreground="#ee1100">%s</span>\n<span font="Antonio" size="12288" foreground="#ccddff">%b</span>
 
 [grouped]
-format=<span font="FormaDJRMono Nerd Font Monod weight=325 Italic" size="12288">%s</span>\n<span font="OperatorMonoSSm Nerd Font weight=325" size="12288">%b</span>
+format=<span font="Antonio weight=bold" size="13312" foreground="#ff9933">%s</span>\n<span font="Antonio" size="12288" foreground="#ccddff">%b</span>
 
 [mode=do-not-disturb]
 invisible=1

@@ -8,7 +8,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+# LCARS theme (symlinked into $ZSH/custom/themes by install.sh)
+ZSH_THEME="lcars"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -106,7 +107,10 @@ source $ZSH/oh-my-zsh.sh
 # For entering the Yubikey PIN
 export GPG_TTY=$(tty)
 # Local Bins
-export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/gem/ruby/3.3.0/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.dotfiles/bins:$HOME/.local/share/gem/ruby/3.3.0/bin"
+
+# LCARS: play the classic interface beeps (lcars-beep [beep|deny|ready|alert|red])
+alias lcars-beep="$HOME/.dotfiles/bins/lcars-beep"
 
 alias ls="lsd"
 alias ll="ls -l"

@@ -2,19 +2,20 @@
 exec udiskie
 exec mako -c ~/.config/mako/config
 
-# style
-font "FormaDJRMono Nerd Font Mono" 13px
+# style — LCARS
+# palette from https://github.com/joernweissenborn/lcars
+font pango:Antonio,monospace 13
 
-default_border pixel 2
+default_border pixel 3
 gaps outer 0
-gaps inner 5
+gaps inner 6
 
 # window decorations
 # class			        border	    background	text        indicator   child_border
-client.focused          #A4B9EF     #332E41     #E5B4E2     #DADAE8     #A4B9EF
-client.focused_inactive #A4B9EF     #332E41     #E5B4E2     #DADAE8     #A4B9EF
-client.unfocused        #A4B9EF     #1E1E28     #DADAE8     #DADAE8     #575268
-client.urgent           #A4B9EF     #575268     #EBDDAA     #DADAE8     #EBDDAA
+client.focused          #FF9933     #000000     #CCDDFF     #FFCC66     #FF9933
+client.focused_inactive #664466     #000000     #99CCFF     #664466     #664466
+client.unfocused        #223344     #000000     #664466     #223344     #223344
+client.urgent           #EE1100     #664466     #FFFF99     #EE1100     #EE1100
 
 # Special Windows
 # Definitions
@@ -92,8 +93,10 @@ set $term foot
 set $menu fuzzel | xargs swaymsg exec --
 
 # Output configuration
-output * bg $HOME/.dotfiles/.images/wallpaper.jpeg stretch
-# output eDP-1 bg $HOME/.dotfiles/.images/wallpaper.jpeg fill
+output * bg $HOME/.dotfiles/.images/wallpaper-lcars-wappen.png stretch
+# Alternatives:
+# output * bg $HOME/.dotfiles/.images/wallpaper-lcars.png stretch
+# output * bg $HOME/.dotfiles/.images/wallpaper.jpeg stretch
 
 # Behavior
 focus_follows_mouse no
