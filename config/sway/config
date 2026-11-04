@@ -30,6 +30,9 @@ set {
 # App Rules
 for_window {
 	[app_id="pavucontrol"] $float
+	# btop from the waybar CPU click: floating system monitor panel
+	# (initial size comes from foot --width/--height, see waybar on-click)
+	[app_id="btop"] $float; move position center
 	[title="Extension: (Bitwarden Password Manager)*"] $float
 	[title="Bitwarden"] $float
 	[app_id="xdg-desktop-portal-gtk"] $float

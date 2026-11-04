@@ -9,47 +9,47 @@
 # Main background, empty for terminal default (LCARS prefers pure black)
 theme[main_bg]=""
 
-# Main text color — anakiwa
+# Main text color - anakiwa
 theme[main_fg]="#99CCFF"
 
-# Title color for boxes — periwinkle
-theme[title]="#CCDDFF"
+# Title color for boxes - periwinkle
+theme[title]="#FFCC66"
 
-# Highlight color for keyboard shortcuts — neon-carrot
+# Highlight color for keyboard shortcuts - neon-carrot
 theme[hi_fg]="#FF9933"
 
-# Background color of selected item in processes box — eggplant
+# Background color of selected item in processes box - eggplant
 theme[selected_bg]="#664466"
 
-# Foreground color of selected item in processes box — golden-tanoi
+# Foreground color of selected item in processes box - golden-tanoi
 theme[selected_fg]="#FFCC66"
 
-# Color of inactive/disabled text — lcars gray
+# Color of inactive/disabled text - lcars gray
 theme[inactive_fg]="#223344"
 
 # Color of text appearing on top of graphs
 theme[graph_text]="#BBAA55"
 
-# Background color of the percentage meters — cosmic
+# Background color of the percentage meters - cosmic
 theme[meter_bg]="#774466"
 
 # Misc colors for processes box
-theme[proc_misc]="#99CCFF"
+theme[proc_misc]="#CCDDFF"
 
 # Cpu box outline color
-theme[cpu_box]="#223344"
+theme[cpu_box]="#FF9933"
 
 # Memory/disks box outline color
-theme[mem_box]="#223344"
+theme[mem_box]="#9999CC"
 
 # Net up/down box outline color
-theme[net_box]="#223344"
+theme[net_box]="#99CCFF"
 
 # Processes box outline color
-theme[proc_box]="#223344"
+theme[proc_box]="#CC99CC"
 
 # Box divider line and small boxes line color
-theme[div_line]="#223344"
+theme[div_line]="#664466"
 
 # Temperature graph colors (anakiwa -> golden-tanoi -> red-alert)
 theme[temp_start]="#99CCFF"
@@ -63,8 +63,8 @@ theme[cpu_end]="#BB4411"
 
 # Mem/Disk free meter (anakiwa -> blue-bell)
 theme[free_start]="#99CCFF"
-theme[free_mid]="#9999CC"
-theme[free_end]="#9999CC"
+theme[free_mid]="#99CCFF"
+theme[free_end]="#99CCFF"
 
 # Mem/Disk cached meter (danub -> melrose)
 theme[cached_start]="#6688CC"
@@ -95,3 +95,13 @@ theme[upload_end]="#FF9900"
 theme[process_start]="#9999CC"
 theme[process_mid]="#FF9933"
 theme[process_end]="#EE1100"
+
+# CPU core load bars (missing these falls back to stock green)
+theme[proc_color_start]="#99CCFF"
+theme[proc_color_mid]="#FFCC66"
+theme[proc_color_end]="#EE1100"
+
+# Same family under the proc_* spelling, kept in sync
+theme[proc_start]="#99CCFF"
+theme[proc_mid]="#FFCC66"
+theme[proc_end]="#EE1100"

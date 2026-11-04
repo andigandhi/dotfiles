@@ -49,7 +49,7 @@
     "tooltip-format": "<big>{:%A, %d. %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
   },
   "memory": { "format": "MEM {used:0.1f}G", "interval": 10 },
-  "cpu": { "format": "CPU {usage}%", "interval": 5, "on-click": "foot btop" },
+  "cpu": { "format": "CPU {usage}%", "interval": 5, "on-click": "foot --config=~/.config/foot/btop.ini --app-id=btop btop" },
   "temperature": {
     "critical-threshold": 80,
     "interval": 10,
