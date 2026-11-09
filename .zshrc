@@ -129,12 +129,43 @@ function y() {
 }
 # eval "$(zellij setup --generate-auto-start zsh)"
 
-eval `ssh-agent -s` &>/dev/null
+# SSH agent: share ONE agent across all shells instead of starting a fresh
+# one per terminal (the old `eval ssh-agent -s` leaked an agent per shell).
+_lcars_ssh_agent() {
+	local env_file="${XDG_RUNTIME_DIR:-/tmp}/ssh-agent-env.$USER"
+	if [[ -f $env_file ]] && source $env_file 2>/dev/null \
+	   && kill -0 "$SSH_AGENT_PID" 2>/dev/null; then
+		return  # agent is still alive, reuse it
+	fi
+	eval "$(ssh-agent -s)" &>/dev/null
+	cat >| $env_file <<EOF
+SSH_AUTH_SOCK='$SSH_AUTH_SOCK'
+SSH_AGENT_PID='$SSH_AGENT_PID'
+EOF
+	chmod 600 $env_file
+}
+_lcars_ssh_agent
 
 source ~/.config/zsh/env
-source ~/.config/zsh/hass_power.zsh
 export PATH=/opt/swift/usr/bin:$PATH
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# Lazy-nvm: sourcing nvm.sh cost ~160ms per shell start. Put the default
+# node into PATH directly, and only load full nvm when first invoked.
+if [ -d "$NVM_DIR/versions/node" ]; then
+  _nvm_alias=$(cat "$NVM_DIR/alias/default" 2>/dev/null)
+  case "$_nvm_alias" in
+    v*) _nvm_match=("$NVM_DIR/versions/node/$_nvm_alias"N) ;;
+    *)  _nvm_match=("$NVM_DIR/versions/node/v$_nvm_alias"*(Nn)) ;;
+  esac
+  if [ -d "$_nvm_match[-1]/bin" ]; then
+    export PATH="$_nvm_match[-1]/bin:$PATH"
+  fi
+  unset _nvm_alias _nvm_match
+fi
+nvm() {
+  unset -f nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  nvm "$@"
+}

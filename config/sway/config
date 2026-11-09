@@ -1,6 +1,9 @@
 # autostart
 exec udiskie
 exec mako -c ~/.config/mako/config
+# Night color: fixed schedule 07:00 -> 18:00, 30 min fade, down to 4000K.
+# For location-based sun times instead: wlsunset -l <lat> -L <long> (z.B. 48.1 / 11.6)
+exec wlsunset -S 07:00 -s 18:00 -d 1800 -t 4000
 
 # style — LCARS
 # palette from https://github.com/joernweissenborn/lcars
@@ -245,6 +248,11 @@ bindsym --locked $mod+Shift+d           exec sh -c "makoctl set-mode default && 
 bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
 bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
 bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+# Media keys (playerctl via MPRIS: player-agnostic, works with browsers/spotify/mpv)
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
 
 # Power Settings
 set $mode_system (l) lock, (e) logout, (s) suspend, (r) reboot, (S) shutdown, (R) UEFI

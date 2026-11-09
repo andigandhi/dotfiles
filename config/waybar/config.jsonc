@@ -1,6 +1,6 @@
 {
   "position": "bottom",
-  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-left": ["sway/workspaces", "sway/mode", "mpris"],
   "modules-center": ["clock"],
   "modules-right": [
     "memory",
@@ -72,6 +72,16 @@
     "format-linked": "{ifname} NO IP",
     "format-disconnected": "OFFLINE",
     "tooltip-format-wifi": "{essid} — SIGNAL {signalStrength}%",
+    "on-click": "~/.dotfiles/config/waybar/scripts/network-picker.sh",
+  },
+  "mpris": {
+    // playerctl via MPRIS: shows what a music/video app is playing (blank when idle)
+    "format": "{artist} - {title}",
+    "format-stopped": "",
+    "artist-len": 20,
+    "title-len": 24,
+    "on-click": "playerctl play-pause",
+    "tooltip": false,
   },
   "custom/vpn": {
     "exec": "~/.dotfiles/config/waybar/scripts/vpn-wireguard.sh",

@@ -39,7 +39,7 @@ tooltip label {
 #language,
 #pulseaudio,
 #workspaces,
-#mpd,
+#mpris,
 #cpu,
 #memory,
 #temperature,
@@ -245,9 +245,12 @@ tooltip label {
     color: #ffff99;
 }
 
-#mpd,
+#mpris,
 #custom-spotify {
     background: #774466;            /* cosmic */
     color: #ffff99;
     border-radius: 11px;
+    margin-left: 3px;
+    /* Antonio Light via Pango-style name (GTK ignores font-weight) */
+    font-family: "Antonio Light", "FormaDJRMono Nerd Font Mono";
 }
