@@ -1,4 +1,8 @@
 # autostart
+# Hand the Wayland session to systemd/dbus user services (xdg-desktop-portal
+# & co. get activated via dbus and otherwise start with an empty display and
+# time out -> waybar dies waiting for the portal). exec_always: re-import on reload.
+exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 exec udiskie
 exec mako -c ~/.config/mako/config
 # Night color: fixed schedule 07:00 -> 18:00, 30 min fade, down to 4000K.
