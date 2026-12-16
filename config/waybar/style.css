@@ -216,6 +216,19 @@ tooltip label {
     margin-left: 3px;
 }
 
+/* window buttons between AUDIO and PWR: one small eggplant chip per window */
+#taskbar button {
+    background: #664466;            /* eggplant */
+    border-radius: 11px;
+    margin: 0 1px;
+    padding: 1px 6px 4px;
+}
+
+#taskbar button.current_window,
+#taskbar button.focused {
+    background: #ff9933;            /* neon-carrot: active window */
+}
+
 #pulseaudio.muted {
     background: #223344;            /* lcars gray */
     color: #9999cc;

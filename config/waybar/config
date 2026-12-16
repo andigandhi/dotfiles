@@ -10,6 +10,7 @@
     "custom/vpn",
     "sway/language",
     "pulseaudio",
+    // "wlr/taskbar",   // Icons auf Wunsch wieder ausblenden (Definition bleibt)
     "battery",
   ],
   // Modules configuration
@@ -35,6 +36,7 @@
       "7": "07",
       "8": "08",
       "9": "09",
+      "10": "10",
       "active": "▰",
       "urgent": "▰"
     }
@@ -95,5 +97,12 @@
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "format": "AUDIO {volume}%",
     "format-muted": "MUTED",
+  },
+  "wlr/taskbar": {
+    // window buttons as pure icons, between AUDIO and PWR
+    "format": "{icon}",
+    "icon-theme": "Adwaita",
+    "tooltip": true,
+    "show-marked": "if-many",
   },
 }

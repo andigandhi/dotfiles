@@ -5,6 +5,9 @@
 exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 exec udiskie
 exec mako -c ~/.config/mako/config
+# Handy: speech-to-text; läuft hidden im Hintergrund, Steuerung per Keys unten
+# (Handys eigener Global-Shortcut greift unter Sway nicht -> CLI ist der Weg)
+exec handy --start-hidden
 # Night color: fixed schedule 07:00 -> 18:00, 30 min fade, down to 4000K.
 # For location-based sun times instead: wlsunset -l <lat> -L <long> (z.B. 48.1 / 11.6)
 exec wlsunset -S 07:00 -s 18:00 -d 1800 -t 4000
@@ -257,6 +260,12 @@ bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
 bindsym XF86AudioPlay exec playerctl play-pause
 bindsym XF86AudioNext exec playerctl next
 bindsym XF86AudioPrev exec playerctl previous
+
+# Handy dictation (toggle goes to the running instance, see docs/cli)
+bindsym $mod+u exec handy --toggle-transcription
+bindsym $mod+Shift+u exec handy --toggle-post-process
+# Dedicated KI key on the device: KEY_ASSISTANT (evdev 583) -> XF86Assistant
+bindsym XF86Assistant exec handy --toggle-transcription
 
 # Power Settings
 set $mode_system (l) lock, (e) logout, (s) suspend, (r) reboot, (S) shutdown, (R) UEFI
