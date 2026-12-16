@@ -139,8 +139,8 @@ _lcars_ssh_agent() {
 	fi
 	eval "$(ssh-agent -s)" &>/dev/null
 	cat >| $env_file <<EOF
-SSH_AUTH_SOCK='$SSH_AUTH_SOCK'
-SSH_AGENT_PID='$SSH_AGENT_PID'
+export SSH_AUTH_SOCK='$SSH_AUTH_SOCK'
+export SSH_AGENT_PID='$SSH_AGENT_PID'
 EOF
 	chmod 600 $env_file
 }
