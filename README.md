@@ -43,7 +43,6 @@ The following are the programs used in this setup:
 - document viewer: [zathura](https://pwmt.org/projects/zathura/)
 - system monitor: [btop](https://github.com/aristocratos/btop)
 - file manager: [yazi](https://github.com/sxyazi/yazi)
-- calendar: [khal](https://github.com/pimutils/khal)
 
 ## Credits
 - Base Configs: [Lokesh Krishna's dotfiles](https://github.com/lokesh-krishna/dotfiles)

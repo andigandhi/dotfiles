@@ -1,4 +1,8 @@
-config/vdirsyncer/config
 __pycache__
 *.log
-iamb/
+
+# secrets / machine-local files (keep *.sample in the repo)
+config/zsh/env
+config/yazi/gvfs*.private
+config/yazi/plugins/
+config/vdirsyncer/config

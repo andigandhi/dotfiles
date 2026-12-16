@@ -146,7 +146,7 @@ EOF
 }
 _lcars_ssh_agent
 
-source ~/.config/zsh/env
+[ -f ~/.config/zsh/env ] && source ~/.config/zsh/env
 export PATH=/opt/swift/usr/bin:$PATH
 
 export NVM_DIR="$HOME/.nvm"
